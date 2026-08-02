@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achados Da Cati</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambiente: sombras de folhas e luz suave atrás do cartão (decorativo) -->
+  <div class="ambience" aria-hidden="true">
+    <svg class="leaf leaf-a" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="leafGradA" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4a8768"/>
+          <stop offset="1" stop-color="#2e6b4f"/>
+        </linearGradient>
+        <filter id="leafBlurA" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="7"/>
+        </filter>
+      </defs>
+      <path d="M60 8 C 90 34, 97 80, 60 112 C 23 80, 30 34, 60 8 Z" fill="url(#leafGradA)" filter="url(#leafBlurA)" opacity="0.16"/>
+      <path d="M60 18 C 72 40, 74 78, 60 100" stroke="#2e6b4f" stroke-width="2" opacity="0.13"/>
+    </svg>
+
+    <svg class="leaf leaf-b" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="leafGradB" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#4a8768"/>
+          <stop offset="1" stop-color="#2e6b4f"/>
+        </linearGradient>
+        <filter id="leafBlurB" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="8"/>
+        </filter>
+      </defs>
+      <path d="M60 8 C 90 34, 97 80, 60 112 C 23 80, 30 34, 60 8 Z" fill="url(#leafGradB)" filter="url(#leafBlurB)" opacity="0.14"/>
+    </svg>
+
+    <span class="glow"></span>
+  </div>
+
+  <main class="container">
+
+    <div class="card-main">
+
+      <header class="hero">
+
+        <div class="brand-lockup">
+          <span class="brand-spark" aria-hidden="true">✦</span>
+          <span class="brand-name">Achados da Catii</span>
+        </div>
+
+        <div class="profile-wrap">
+          <div class="profile-ring">
+            <img
+              src="ImagemFoco.jpeg"
+              alt="Cati, criadora do Achados da Catii"
+              class="profile-img"
+              width="176"
+              height="176"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </div>
+          <p class="profile-credit">curadoria por <strong>Cati</strong></p>
+        </div>
+
+        <h1 class="hero-title">Achados bonitos que parecem caros <em>— mas custam pouco</em> <span aria-hidden="true">✨</span></h1>
+
+        <p class="hero-desc">Eu procuro as melhores ofertas de casa, beleza e utilidades e envio tudo pronto no grupo.</p>
+
+        <ul class="trust-list" aria-label="Informações rápidas do grupo">
+          <li class="trust-pill">
+            <svg class="trust-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+            Grupo gratuito
+          </li>
+          <li class="trust-pill">
+            <svg class="trust-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+            Ofertas todos os dias
+          </li>
+          <li class="trust-pill">
+            <svg class="trust-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+            Só administradores publicam
+          </li>
+        </ul>
+
+        <a href="https://chat.whatsapp.com/IEoCx1ljIRNBN585roW1Cc?mode=gi_t" class="btn-cta" target="_blank" rel="noopener noreferrer">
+          <span class="btn-cta-label">Entrar grátis no grupo</span>
+          <svg class="btn-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/>
+            <path d="m13 6 6 6-6 6"/>
+          </svg>
+        </a>
+
+        <p class="cta-note">⚡ Entre antes que os melhores achados acabem</p>
+
+        <a href="https://chat.whatsapp.com/K7BVtYxctQw0k1eyWVx2nh" class="btn-cta-secondary" target="_blank" rel="noopener noreferrer">
+          <svg class="btn-cta-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.5c.7 5.4 3.9 8.6 9.5 9.5-5.6.9-8.8 4.1-9.5 9.5-.7-5.4-3.9-8.6-9.5-9.5C8.1 11.1 11.3 7.9 12 2.5z"/>
+          </svg>
+          <span class="btn-cta-secondary-label">Grupo Premium (Gratuito)</span>
+        </a>
+
+        <p class="live-line">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span><strong class="live-count" id="liveCount">0</strong> pessoas entraram hoje</span>
+        </p>
+
+      </header>
+
+      <footer class="footer">
+        <p class="footer-niche">casa, beleza e utilidades</p>
+      </footer>
+
+    </div>
+
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

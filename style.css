@@ -1,0 +1,783 @@
+/* =============================================================
+   ACHADOS DA CATII — página principal
+   Topo (hero) · iteração 2
+   Paleta: bege · off-white · verde · champagne
+   Camada de ambiente: sombras de folhas, luz suave e textura.
+   Escala de z-index: 0 ambiente · 1 cartão · 2 textura · 100 toasts
+   ============================================================= */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* superfícies */
+  --canvas: #fbf7ef;
+  --card: #fffdf8;
+  --champagne: #e8d5ac;
+  --champagne-soft: #f6edda;
+
+  /* textos (tinta quente) */
+  --ink: #3a3129;
+  --ink-soft: #6b5c4e;
+  --muted: #7c6f60;
+
+  /* verde (accent da marca) */
+  --green: #2e6b4f;
+  --green-deep: #24543e;
+  --green-glow: rgba(46, 107, 79, 0.30);
+
+  /* linhas e sombras quentes */
+  --hairline: rgba(196, 166, 122, 0.40);
+  --hairline-strong: rgba(196, 166, 122, 0.60);
+  --shadow-warm: rgba(150, 114, 62, 0.16);
+  --shadow-warm-soft: rgba(150, 114, 62, 0.08);
+
+  /* tipografia */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* easing padrão (saída exponencial suave) */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background:
+    radial-gradient(920px 620px at 10% 6%, rgba(232, 213, 172, 0.45), transparent 62%),
+    radial-gradient(900px 700px at 90% 96%, rgba(46, 107, 79, 0.09), transparent 60%),
+    var(--canvas);
+  color: var(--ink);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+  line-height: 1.6;
+  overflow-x: hidden; /* rede de segurança contra rolagem horizontal */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* textura extremamente discreta (ruído estático) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+.container {
+  width: 100%;
+  max-width: 440px;
+  margin: auto; /* centraliza e evita corte em telas baixas */
+  position: relative;
+  z-index: 1;
+}
+
+.card-main {
+  position: relative;
+  background: linear-gradient(180deg, var(--card) 0%, #fdf8ee 100%);
+  border: 1px solid var(--hairline);
+  border-radius: 28px;
+  padding: 30px 26px 24px;
+  box-shadow:
+    0 24px 56px var(--shadow-warm),
+    0 4px 14px var(--shadow-warm-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  animation: riseIn 0.6s var(--ease) both;
+}
+
+/* filete superior: champanhe → verde (assinatura da marca) */
+.card-main::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 3px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(90deg, var(--champagne), var(--green));
+  opacity: 0.85;
+}
+
+/* luz suave que "respira" no topo do cartão */
+.card-main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(232, 213, 172, 0.22), transparent 55%);
+  pointer-events: none;
+  animation: cardLight 9s ease-in-out infinite;
+}
+
+/* ---------------- Ambiente: folhas e luz ao fundo ---------------- */
+.ambience {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.leaf {
+  position: absolute;
+  width: clamp(150px, 20vw, 260px);
+  height: auto;
+  will-change: transform;
+}
+
+.leaf-a {
+  top: -36px;
+  left: -64px;
+  animation: leafDriftA 52s ease-in-out infinite alternate;
+}
+
+.leaf-b {
+  bottom: -52px;
+  right: -72px;
+  animation: leafDriftB 66s ease-in-out infinite alternate;
+}
+
+.glow {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 560px;
+  height: 560px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(232, 213, 172, 0.40), transparent 70%);
+  animation: glowBreathe 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes leafDriftA {
+  from { transform: translate(0, 0) rotate(-24deg); }
+  to   { transform: translate(34px, 26px) rotate(-12deg); }
+}
+
+@keyframes leafDriftB {
+  from { transform: translate(0, 0) rotate(150deg); }
+  to   { transform: translate(-32px, -22px) rotate(164deg); }
+}
+
+@keyframes glowBreathe {
+  0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 0.9;  transform: translate(-50%, -50%) scale(1.05); }
+}
+
+@keyframes cardLight {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+
+/* ---------------- Hero ---------------- */
+.hero {
+  text-align: center;
+}
+
+/* Marca */
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 26px;
+  animation: fadeUp 0.6s var(--ease) 0.08s both;
+}
+
+.brand-spark {
+  color: var(--green);
+  font-size: 13px;
+  animation: twinkle 3.8s ease-in-out infinite;
+}
+
+.brand-name {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Foto da criadora */
+.profile-wrap {
+  margin-bottom: 20px;
+  animation: fadeUp 0.6s var(--ease) 0.16s both;
+}
+
+.profile-ring {
+  width: 128px;
+  height: 128px;
+  margin: 0 auto;
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ecd9b2 0%, #dcbf8e 100%);
+  box-shadow:
+    0 0 0 1px rgba(46, 107, 79, 0.18),
+    0 12px 28px var(--shadow-warm);
+  animation: floatSoft 6.5s ease-in-out 1.4s infinite;
+}
+
+.profile-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--card);
+}
+
+.profile-credit {
+  margin-top: 12px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.profile-credit strong {
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* Título */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(25px, 6.2vw, 27px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0 0 14px;
+  text-wrap: balance;
+  animation: fadeUp 0.6s var(--ease) 0.24s both;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Descrição */
+.hero-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 36ch;
+  margin: 0 auto 20px;
+  animation: fadeUp 0.6s var(--ease) 0.32s both;
+}
+
+/* Badges de confiança */
+.trust-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+.trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--champagne-soft);
+  border: 1px solid rgba(196, 166, 122, 0.35);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #57493b;
+  animation: fadeUp 0.5s var(--ease) both;
+}
+
+.trust-pill:nth-child(1) { animation-delay: 0.40s; }
+.trust-pill:nth-child(2) { animation-delay: 0.46s; }
+.trust-pill:nth-child(3) { animation-delay: 0.52s; }
+
+.trust-check {
+  width: 13px;
+  height: 13px;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+/* CTA principal (GRUPO GRATUITO) */
+.btn-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 19px 26px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #367a5b 0%, var(--green) 55%, var(--green-deep) 100%);
+  color: #fffdf8;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow:
+    0 12px 26px var(--green-glow),
+    0 3px 8px rgba(31, 71, 53, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.2s var(--ease), box-shadow 0.25s ease, filter 0.25s ease;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  /* backwards: esconde durante o delay, mas libera o transform
+     após a animação para o hover/active funcionar (fill both travaria) */
+  animation: riseIn 0.6s var(--ease) 0.56s backwards;
+}
+
+.btn-cta-label {
+  white-space: nowrap;
+}
+
+/* brilho sutil que atravessa o botão no hover */
+.btn-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease);
+  pointer-events: none;
+}
+
+.btn-cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 34px var(--green-glow),
+    0 4px 10px rgba(31, 71, 53, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  filter: brightness(1.03);
+}
+
+.btn-cta:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-cta:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow:
+    0 6px 16px var(--green-glow),
+    0 2px 6px rgba(31, 71, 53, 0.2);
+  filter: brightness(0.98);
+}
+
+.btn-cta:focus-visible {
+  outline: 3px solid rgba(46, 107, 79, 0.55);
+  outline-offset: 3px;
+}
+
+.btn-cta-arrow {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.btn-cta:hover .btn-cta-arrow {
+  transform: translateX(3px);
+}
+
+/* Texto abaixo do botão */
+.cta-note {
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  animation: fadeUp 0.6s var(--ease) 0.64s both;
+}
+
+/* CTA secundário (GRUPO PREMIUM) — destaque secundário, hierarquia clara */
+.btn-cta-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 15px 20px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1.5px solid var(--hairline-strong);
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow:
+    0 4px 14px var(--shadow-warm-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.2s var(--ease), border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  user-select: none;
+  animation: riseIn 0.6s var(--ease) 0.62s backwards;
+}
+
+.btn-cta-secondary-label {
+  white-space: nowrap;
+}
+
+.btn-cta-star {
+  width: 15px;
+  height: 15px;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.btn-cta-secondary:hover {
+  transform: translateY(-1px);
+  border-color: rgba(46, 107, 79, 0.55);
+  color: var(--green-deep);
+  box-shadow: 0 8px 20px var(--shadow-warm-soft);
+}
+
+.btn-cta-secondary:active {
+  transform: scale(0.98);
+}
+
+.btn-cta-secondary:focus-visible {
+  outline: 3px solid rgba(46, 107, 79, 0.55);
+  outline-offset: 3px;
+}
+
+/* Linha ao vivo (contador de pessoas) — discreta, não compete com o CTA */
+.live-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+  animation: fadeUp 0.6s var(--ease) 0.70s both;
+}
+
+.live-count {
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.live-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--green);
+  animation: ping 2.4s var(--ease) infinite;
+}
+
+@keyframes ping {
+  from { transform: scale(1); opacity: 0.5; }
+  to   { transform: scale(2.6); opacity: 0; }
+}
+
+/* ---------------- Notificações discretas ---------------- */
+.toast-container {
+  position: fixed;
+  bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(255, 253, 248, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 8px 16px 8px 9px;
+  box-shadow: 0 10px 28px var(--shadow-warm-soft);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+  animation: toastIn 0.5s var(--ease) both;
+}
+
+.toast.exit {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.toast-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ecd9b2, #dcbf8e);
+  color: var(--green-deep);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toast-text strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------------- Rodapé do card ---------------- */
+.footer {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  text-align: center;
+  animation: fadeUp 0.6s var(--ease) 0.74s both;
+}
+
+.footer-niche {
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* ---------------- Animações ---------------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------- Responsivo ---------------- */
+/* telas de até 400px: ritmo compacto e folhas menores */
+@media (max-width: 400px) {
+  body {
+    padding: 12px 14px;
+  }
+
+  .card-main {
+    padding: 20px 18px 16px;
+  }
+
+  .brand-lockup {
+    margin-bottom: 14px;
+  }
+
+  .profile-wrap {
+    margin-bottom: 12px;
+  }
+
+  .profile-ring {
+    width: 96px;
+    height: 96px;
+  }
+
+  .profile-credit {
+    margin-top: 8px;
+  }
+
+  .hero-title {
+    font-size: clamp(22px, 5.9vw, 23px);
+    margin-bottom: 9px;
+  }
+
+  .hero-desc {
+    font-size: 14.5px;
+    margin-bottom: 12px;
+  }
+
+  .trust-list {
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .trust-pill {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+
+  .btn-cta {
+    padding: 17px 16px;
+    font-size: 14px;
+    letter-spacing: 0.045em;
+    gap: 10px;
+  }
+
+  .cta-note {
+    margin-top: 10px;
+  }
+
+  .btn-cta-secondary {
+    margin-top: 8px;
+    padding: 13px 18px;
+    font-size: 12.5px;
+  }
+
+  .live-line {
+    margin-top: 10px;
+  }
+
+  .footer {
+    margin-top: 16px;
+    padding-top: 10px;
+  }
+
+  .leaf {
+    width: 150px;
+  }
+
+  .glow {
+    width: 430px;
+    height: 430px;
+  }
+}
+
+/* celulares muito estreitos (ex.: 320px): compactação extra p/ CTA na tela */
+@media (max-width: 340px) {
+  body {
+    padding: 10px 12px;
+  }
+
+  .card-main {
+    padding: 14px 14px 12px;
+  }
+
+  .brand-lockup {
+    margin-bottom: 10px;
+  }
+
+  .profile-wrap {
+    margin-bottom: 10px;
+  }
+
+  .profile-ring {
+    width: 84px;
+    height: 84px;
+  }
+
+  .profile-credit {
+    margin-top: 6px;
+  }
+
+  .hero-title {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .trust-list {
+    margin-bottom: 10px;
+  }
+
+  .trust-pill {
+    padding: 4px 8px;
+    font-size: 11.5px;
+  }
+
+  .btn-cta {
+    padding: 13px 14px;
+  }
+
+  .btn-cta-arrow {
+    display: none;
+  }
+
+  .cta-note {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+
+  .btn-cta-secondary {
+    margin-top: 6px;
+    padding: 11px 16px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .live-line {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+
+  .footer {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+
+  .leaf-b {
+    display: none;
+  }
+
+  .leaf-a {
+    width: 130px;
+  }
+}
